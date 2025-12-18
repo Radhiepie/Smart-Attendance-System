@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Face Recognition Attendance System</title>
+
+    <style type='text/css'>
+        * {
+            padding: 0;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffe6f0;
+            margin: 40px 0 0 0;
+        }
+
+        table {
+            border-radius: 10px;
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 86%;
+            margin: auto;
+            background-color: #ffffff;
+        }
+
+        td,
+        th {
+            padding: 10px;
+            color: black;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9cce0;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #ffd6e8;
+        }
+
+        th {
+            background-color: #ffb6c1;
+            color: black;
+        }
+
+        .card {
+            border-radius: 20px;
+            padding: 0px;
+            background-color: black;
+            color: black;
+            margin: 10px;
+            min-height: 400px;
+        }
+
+        .card h2 {
+            border-radius: 20px 20px 0px 0px;
+            background-color: #ffb6c1;
+            color: black;
+            padding: 10px;
+        }
+
+        .btn-custom {
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            width: 300px;
+            height: 50px;
+            margin-top: 20px;
+            background-color: #ffb6c1;
+            color: black;
+            border: none;
+        }
+
+        .input-field {
+            font-size: 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            width: 300px;
+            height: 50px;
+            padding: 5px;
+        }
+
+        /* White styles for input fields and button */
+        .white-input {
+            background-color: white;
+            color: black;
+        }
+
+        .white-button {
+            background-color: white;
+            color: black;
+            border: 2px solid #ffb6c1;
+        }
+
+        .white-button:hover {
+            background-color: #ffb6c1;
+            color: black;
+        }
+
+        /* White style for Add User title */
+        .white-title {
+            background-color: white;
+            color: black;
+            border-radius: 20px 20px 0 0;
+            padding: 10px;
+        }
+
+        /* White style for labels */
+        .white-label {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class='mt-3 text-center' style="background-color: #ffb6c1;">
+        <h1 style="color: black; padding: 11px; font-size: 44px;">Face Recognition Attendance System</h1>
+    </div>
+
+    <!-- Display message -->
+    {% if mess %}
+    <p class="text-center" style="color: black; font-size: 20px;">{{ mess }}</p>
+    {% endif %}
+
+    <div class="row text-center" style="padding: 20px; margin: 20px;">
+
+        <!-- Today's Attendance -->
+        <div class="col card">
+            <h2>Today's Attendance <i class="material-icons">assignment</i></h2>
+            <a style="text-decoration: none;" href="/start">
+                <button type='submit' class='btn btn-custom'>Take Attendance <i class="material-icons">beenhere</i></button>
+            </a>
+
+            <table>
+                <tr>
+                    <th>S No</th>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Time</th>
+                </tr>
+             {% if l and names and rolls and times %}
+    {% set safe_l = [names|length, rolls|length, times|length]|min %}
+    {% for i in range(safe_l) %}
+        <tr>
+            <td>{{ i+1 }}</td>
+            <td>{{ names[i] }}</td>
+            <td>{{ rolls[i] }}</td>
+            <td>{{ times[i] }}</td>
+        </tr>
+    {% endfor %}
+{% else %}
+<tr>
+    <td colspan="4">No attendance data available.</td>
+</tr>
+{% endif %}
+   
+            </table>
+        </div>
+
+        <!-- Add New User -->
+        <div class="col card">
+            <form action='/add' method="POST" enctype="multipart/form-data">
+                <!-- White title for Add New User -->
+                <h2 class="white-title">
+                    Add New User <i class="material-icons">control_point_duplicate</i>
+                </h2>
+
+                <label class="white-label"><b>Enter New User Name*</b></label><br>
+                <input type="text" id="newusername" name='newusername' class="input-field white-input" required><br>
+
+                <label class="white-label"><b>Enter New User Id*</b></label><br>
+                <input type="number" id="newuserid" name='newuserid' class="input-field white-input" required><br>
+
+                <button type='submit' class='btn btn-custom white-button'>Add New User</button>
+                <br>
+                <h5 style="padding: 25px; color: black;"><i>Total Users in Database: {{ totalreg if totalreg else 0 }}</i></h5>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
